@@ -198,20 +198,30 @@ export const projects: ProjectItem[] = [
   },
 ];
 
-export const experience = [
+export interface ExperienceItem {
+  title: string;
+  business: string;
+  period: string;
+  desc: string;
+  highlight: boolean;
+  hidden?: boolean;
+}
+
+export const experience: ExperienceItem[] = [
   {
     title: "Junior Project Developer",
     business: "CODIKA",
     period: "SEP 2026 – Actualidad",
     desc: "Además de programar, reviso el código del equipo de desarrollo y mantengo comunicación directa con los clientes, asumiendo responsabilidades de seguimiento técnico similares a las de un Team Lead.",
-    highlight: true,
+    highlight: false,
+    hidden: true,
   },
   {
     title: "Desarrollador de Software",
     business: "UTECO (Universidad Tecnológica del Cibao Oriental)",
     period: "ENE 2025 – Actualidad",
     desc: "Responsable del diseño, desarrollo y mantenimiento de aplicaciones y soluciones de software para la universidad, mejorando el acceso de estudiantes y docentes a los recursos institucionales.",
-    highlight: false,
+    highlight: true,
   },
   {
     title: "Desarrollador de Software",
