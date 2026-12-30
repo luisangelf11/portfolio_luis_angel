@@ -1,54 +1,156 @@
 ---
 interface Props {
   title: string;
+  description?: string;
 }
 
-const { title } = Astro.props;
+const {
+  title,
+  description = "Portafolio de Luis Angel Fernandez — Desarrollador de Software, creador de Fang JS y MyPYME.",
+} = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content="Astro description" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#090c14" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
-  <body class="h-auto w-full myColor">
+  <body class="relative min-h-screen w-full overflow-x-clip bg-canvas font-sans text-slate-100 antialiased selection:bg-accent-cyan/30 selection:text-white">
+    <!-- Ambient architectural grid & subtle glows -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+    >
+      <div class="bg-grid absolute inset-0 opacity-100"></div>
+      <div
+        class="absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-accent-blue/15 blur-[130px]"
+      ></div>
+      <div
+        class="absolute -right-32 top-[18%] h-[420px] w-[420px] rounded-full bg-accent-js/10 blur-[130px]"
+      ></div>
+      <div
+        class="absolute bottom-[-180px] left-[28%] h-[460px] w-[460px] rounded-full bg-accent-cyan/10 blur-[140px]"
+      ></div>
+    </div>
+
     <slot />
+
+    <script>
+      const revealEls = document.querySelectorAll<HTMLElement>(".reveal");
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+        );
+
+        revealEls.forEach((el) => observer.observe(el));
+      }
+    </script>
   </body>
 </html>
 
-<script>
-  import ScrollReveal from "scrollreveal";
-
-if (typeof window !== "undefined") {
-  const sr = ScrollReveal();
-
-  sr.reveal(".reveal", {
-    duration: 800,
-    distance: "50px",
-    easing: "ease-in-out",
-    origin: "bottom",
-    reset: true,
-  });
-}
-</script>
-
-<style>
-  .myColor {
-    background-color: #111427;
+<style is:global>
+  :root {
+    color-scheme: dark;
   }
 
-  * {
-    scroll-behavior: smooth;
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 35%, transparent 100%);
+  }
+
+  .bento-card {
+    background: linear-gradient(
+      180deg,
+      rgba(21, 28, 46, 0.72) 0%,
+      rgba(13, 18, 30, 0.86) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 12px 36px -22px rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition:
+      border-color 240ms ease,
+      box-shadow 240ms ease,
+      transform 240ms ease;
+  }
+
+  .bento-card:hover {
+    border-color: rgba(148, 163, 184, 0.2);
   }
 
   .reveal {
     opacity: 0;
-    transform: translateY(50px);
-    transition: all .5s ease-in-out;
+    transform: translateY(18px);
+    transition:
+      opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #090c14;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.22);
+    border-radius: 9999px;
+    border: 2px solid #090c14;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.38);
   }
 </style>

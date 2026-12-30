@@ -6,21 +6,41 @@ interface Props {
   href: string;
   title?: string;
   target?: "_blank" | "_self" | "_parent" | "_top";
+  rel?: string;
   icon?: IconName;
+  variant?: "primary" | "secondary" | "accent";
+  class?: string;
 }
 
-const { href, title, target, icon } = Astro.props;
+const {
+  href,
+  title,
+  target,
+  rel,
+  icon,
+  variant = "secondary",
+  class: className = "",
+} = Astro.props;
+
+const computedRel = target === "_blank" ? rel ?? "noopener noreferrer" : rel;
+
+const variantClasses = {
+  primary:
+    "bg-gradient-to-r from-accent-blue to-accent-cyan text-slate-950 font-semibold shadow-glow-blue hover:brightness-110",
+  secondary:
+    "border border-white/15 bg-white/[0.04] text-slate-100 font-medium hover:border-white/30 hover:bg-white/[0.08]",
+  accent:
+    "bg-accent-js text-canvas font-semibold shadow-glow-js hover:brightness-105",
+}[variant];
 ---
 
 <a
   {href}
   {title}
   {target}
-  class="group relative inline-flex items-center justify-center overflow-hidden rounded-lg bg-gray-950 px-4 py-2 text-sm font-medium text-yellow-300 transition-all duration-300 hover:bg-gray-900 hover:text-white w-[150px]"
+  rel={computedRel}
+  class={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 ${variantClasses} ${className}`}
 >
-  <span class="absolute h-0 w-0 rounded-full bg-yellow-400 transition-all duration-300 group-hover:h-32 group-hover:w-full"></span>
-  <span class="relative flex items-center justify-center gap-2">
-  {icon && <Icon name={icon} class="size-5" />}
+  {icon && <Icon name={icon} class="h-4 w-4 shrink-0" />}
   <span><slot /></span>
-  </span>
 </a>

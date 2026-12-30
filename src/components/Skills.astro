@@ -1,66 +1,113 @@
 ---
-const skills = [
-  { name: "React", category: "Frameworks" },
-  { name: "Next.js", category: "Frameworks" },
-  { name: "Astro", category: "Frameworks" },
-  { name: "NestJS", category: "Frameworks" },
-  { name: "Express", category: "Frameworks" },
-  { name: "Vue.js", category: "Frameworks" },
-  { name: "TypeScript", category: "Languages" },
-  { name: "JavaScript", category: "Languages" },
-  { name: "C#/.Net", category: "Languages" },
-  { name: "Node.js", category: "Frameworks" },
-  { name: "Tailwind CSS", category: "Frameworks" },
-  { name: "Expo", category: "Frameworks" },
-  { name: "Vite", category: "Infrastructure and others" },
-  { name: "Git", category: "Infrastructure and others" },
-  { name: "Vercel", category: "Infrastructure and others" },
-  { name: "Railway", category: "Infrastructure and others" },
-  { name: "React Router", category: "Frameworks" },
-  { name: "Supabase", category: "Data Bases" },
-  { name: "MySQL", category: "Data Bases" },
-  { name: "PostgreSQL", category: "Data Bases" },
-  { name: "SQL Server", category: "Data Bases" },
-];
+import Icon from "./Icon.astro";
+import { aiHighlight, skillCategories } from "../data/portfolio";
 
-const categories = {
-  Frameworks: skills.filter((s) => s.category === "Frameworks"),
-  Languages: skills.filter((s) => s.category === "Languages"),
-  "Data Bases": skills.filter((s) => s.category === "Data Bases"),
-  "Infrastructure and others": skills.filter(
-    (s) => s.category === "Infrastructure and others"
-  ),
+const accentStyles: Record<
+  string,
+  { heading: string; dot: string; hover: string }
+> = {
+  cyan: {
+    heading: "text-accent-cyan",
+    dot: "bg-accent-cyan",
+    hover: "hover:border-accent-cyan/40 hover:text-white",
+  },
+  yellow: {
+    heading: "text-accent-js",
+    dot: "bg-accent-js",
+    hover: "hover:border-accent-js/40 hover:text-white",
+  },
+  blue: {
+    heading: "text-blue-400",
+    dot: "bg-blue-400",
+    hover: "hover:border-blue-400/40 hover:text-white",
+  },
+  emerald: {
+    heading: "text-emerald-400",
+    dot: "bg-emerald-400",
+    hover: "hover:border-emerald-400/40 hover:text-white",
+  },
 };
 ---
 
-<article
-  class="reveal mx-auto w-[90%] sm:max-w-4xl rounded-xl border border-white/10 bg-gray-900/50 p-6 text-white backdrop-blur-sm md:p-8"
+<section
   id="skills"
+  class="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6 sm:py-16"
 >
-  <h2
-    class="mb-6 flex items-center justify-center gap-3 text-2xl font-extrabold uppercase text-white"
-  >
-    <span>My Skills</span>
-  </h2>
-  <p class="mb-8 text-center text-base text-gray-300">
-    I love the JavaScript ecosystem, which is why my skills are focused on
-    technologies within this powerful language. These are the main ones:
-  </p>
-
-  <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
-    {
-      Object.entries(categories).map(([category, skills]) => (
-        <div class="flex flex-col gap-4">
-          <h3 class="text-lg font-bold text-yellow-300">{category}</h3>
-          <div class="flex flex-wrap gap-2">
-            {skills.map((skill) => (
-              <span class="rounded-md bg-gray-700/50 px-3 py-1 text-sm font-medium text-gray-200">
-                {skill.name}
-              </span>
-            ))}
-          </div>
-        </div>
-      ))
-    }
+  <div class="reveal mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p data-i18n="skills.eyebrow" class="font-mono text-xs font-medium uppercase tracking-widest text-accent-js">
+        Herramientas
+      </p>
+      <h2 data-i18n="skills.title" class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        Habilidades y Tecnologías
+      </h2>
+    </div>
+    <p data-i18n="skills.subtitle" class="max-w-md text-sm text-slate-400">
+      Enfocado en el ecosistema JavaScript moderno, despliegue en VPS con CI/CD, bases de datos relacionales y desarrollo potenciado por agentes de IA.
+    </p>
   </div>
-</article>
+
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    {
+      skillCategories.map((category, idx) => {
+        const style = accentStyles[category.accent] ?? accentStyles.cyan;
+        return (
+          <div class="bento-card reveal rounded-3xl p-6">
+            <div class="flex items-center gap-2.5">
+              <span class={`h-2 w-2 rounded-full ${style.dot}`} />
+              <h3
+                data-i18n={`skills.cat${idx}`}
+                class={`text-sm font-bold uppercase tracking-wider ${style.heading}`}
+              >
+                {category.name}
+              </h3>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-2">
+              {category.items.map((skill) => (
+                <span
+                  class={`rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-1.5 text-sm font-medium text-slate-200 transition-colors ${style.hover}`}
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        );
+      })
+    }
+
+    <!-- Tarjeta destacada: Agentes de IA -->
+    <div class="bento-card reveal relative overflow-hidden rounded-3xl p-6 md:col-span-2">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-accent-cyan/15 blur-[60px]"
+      ></div>
+      <div class="relative z-10 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+        <div class="max-w-xl">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-accent-cyan/25 bg-accent-cyan/10 text-accent-cyan">
+              <Icon name="sparkles" class="h-4 w-4" />
+            </span>
+            <h3 data-i18n="skills.aiTitle" class="text-sm font-bold uppercase tracking-wider text-accent-cyan">
+              {aiHighlight.title}
+            </h3>
+          </div>
+          <p data-i18n="skills.aiSubtitle" class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            {aiHighlight.subtitle}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 md:max-w-md md:justify-end">
+          {aiHighlight.items.map((item, idx) => (
+            <span
+              data-i18n={`skills.ai${idx}`}
+              class="rounded-xl border border-accent-cyan/20 bg-accent-cyan/[0.06] px-3.5 py-1.5 text-sm font-medium text-sky-100 transition-colors hover:border-accent-cyan/45 hover:bg-accent-cyan/[0.12]"
+            >
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

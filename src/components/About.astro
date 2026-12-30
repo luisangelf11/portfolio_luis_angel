@@ -1,9 +1,9 @@
 ---
-import Image from "astro/components/Image.astro";
-import photo from "../assets/me.jpg";
+import Icon from "./Icon.astro";
 import LinkButton from "./LinkButton.astro";
+import { profile } from "../data/portfolio";
 
-const birthDate = new Date("2003-11-11");
+const birthDate = new Date(profile.birthDate);
 const today = new Date();
 let age = today.getFullYear() - birthDate.getFullYear();
 const monthDifference = today.getMonth() - birthDate.getMonth();
@@ -13,50 +13,82 @@ if (
 ) {
   age--;
 }
-
 ---
 
-<article
-  class="reveal mx-auto w-[90%] sm:max-w-4xl rounded-xl border border-white/10 bg-gray-900/50 p-6 text-white backdrop-blur-sm md:p-8"
+<section
   id="about"
+  class="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6 sm:py-16"
 >
-  <h2
-    class="mb-6 flex items-center justify-center gap-3 text-2xl font-extrabold uppercase text-white"
-  >
-    <span>About me</span>
-  </h2>
-  <div class="grid grid-cols-1 items-center gap-8 md:grid-cols-3">
-    <div class="flex justify-center md:col-span-1">
-      <Image
-        src={photo}
-        alt={"A photo of Luis Angel Fernandez"}
-        class:list={"aspect-square w-48 rounded-lg border-2 border-yellow-300/50 object-cover"}
-      />
-    </div>
-    <div class="flex flex-col justify-center md:col-span-2">
-      <p class="mb-6 text-base text-gray-300">
-        My name is Luis Angel Fernandez, I am {age} years old, I am from the
-        Dominican Republic and I study computer science. I like programming and
-        I discovered this world when I was 14 years old.
-        <br />
-        <br />
-        I am a content creator on YouTube where I share my knowledge about programming. I can speak English at a conversational level and my native language is Spanish.
-        <br />
-        I like basketball, music and writing songs. If I wasn't a developer, I'd
-        be a singer.
-      </p>
-      <div class="flex flex-wrap justify-center gap-4 md:justify-start">
-        <LinkButton
-          href="mailto:luisangelf491@gmail.com?subject=Hello&body=Escribe aquí tu mensaje"
-          title="luisangelf491@gmail.com"
-          icon="mail"
-        >
-          Contact me
-        </LinkButton>
-        <LinkButton href="/CV.pdf" target="_blank" icon="download">
-          Download CV
-        </LinkButton>
+  <article class="bento-card reveal overflow-hidden rounded-3xl p-6 sm:p-8 lg:p-10">
+    <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+      <!-- Contenido principal -->
+      <div class="flex flex-col lg:col-span-7">
+        <p data-i18n="about.eyebrow" class="font-mono text-xs font-medium uppercase tracking-widest text-accent-js">
+          Sobre mí
+        </p>
+        <h2 data-i18n="about.title" class="mt-2 text-3xl font-extrabold tracking-tight text-white">
+          Desarrollador de Software
+        </h2>
+
+        <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+          <span data-i18n="about.p1_a">Mi nombre es </span><strong class="text-white">{profile.fullName}</strong><span data-i18n="about.p1_b" data-age={String(age)}>, tengo {age} años, soy de {profile.location} y estudio informática. Descubrí el mundo de la programación a los 14 años y desde entonces me apasiona crear software moderno y útil.</span>
+        </p>
+        <p data-i18n="about.p2" class="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+          Trabajo principalmente dentro del ecosistema JavaScript construyendo aplicaciones web y herramientas para desarrolladores. Fuera del código me gustan el baloncesto, la música y escribir canciones — si no fuera desarrollador, sería cantante.
+        </p>
+
+        <div class="mt-7 flex flex-wrap gap-3">
+          <LinkButton
+            href={`mailto:${profile.email}?subject=Hola%20Angel`}
+            title={profile.email}
+            icon="mail"
+            variant="accent"
+          >
+            <span data-i18n="about.btnContact">Contáctame</span>
+          </LinkButton>
+          <LinkButton
+            href={profile.cvUrl}
+            target="_blank"
+            icon="download"
+            variant="secondary"
+          >
+            <span data-i18n="about.btnCv">Descargar CV</span>
+          </LinkButton>
+        </div>
+      </div>
+
+      <!-- Datos rápidos -->
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+        <div class="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4">
+          <div class="flex items-center gap-2 text-xs font-medium text-accent-cyan">
+            <Icon name="map-pin" class="h-4 w-4" />
+            <span data-i18n="about.locLabel">Ubicación</span>
+          </div>
+          <p data-i18n="about.locVal" class="mt-1.5 text-sm font-semibold text-slate-100">
+            {profile.location}
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4">
+          <div class="flex items-center gap-2 text-xs font-medium text-emerald-400">
+            <Icon name="sparkles" class="h-4 w-4" />
+            <span data-i18n="about.intLabel">Intereses</span>
+          </div>
+          <p data-i18n="about.intVal" class="mt-1.5 text-sm font-semibold text-slate-100">
+            {profile.interests}
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4 sm:col-span-2 lg:col-span-1">
+          <div class="flex items-center gap-2 text-xs font-medium text-accent-js">
+            <Icon name="graduation" class="h-4 w-4" />
+            <span data-i18n="about.honLabel">Reconocimiento académico</span>
+          </div>
+          <p data-i18n="about.honVal" class="mt-1.5 text-sm font-semibold text-slate-100">
+            Summa Cum Laude · Técnico en Informática (UTECO)
+          </p>
+        </div>
       </div>
     </div>
-  </div>
-</article>
+  </article>
+</section>

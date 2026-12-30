@@ -1,28 +1,36 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro';
-import CardProfile from '../components/CardProfile.astro'
-import SocialMedias from '../components/SocialMedias.astro';
-import Skills from '../components/Skills.astro'
-import Experience from '../components/Experience.astro'
-import Projects from '../components/Projects.astro';
-import Footer from '../components/Footer.astro';
-import About from '../components/About.astro';
-import Study from '../components/Study.astro';
-import CallAction from '../components/CallAction.astro';
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import BentoHero from "../components/BentoHero.astro";
+import Projects from "../components/Projects.astro";
+import About from "../components/About.astro";
+import Skills from "../components/Skills.astro";
+import Experience from "../components/Experience.astro";
+import Study from "../components/Study.astro";
+import CallAction from "../components/CallAction.astro";
+import Footer from "../components/Footer.astro";
 ---
 
-<Layout title="I'm Angel">
-	<main class="flex flex-col w-full justify-center gap-4 items-center">
-		<Navbar />
-		<CardProfile />
-		<SocialMedias />
-		<About />
-		<Skills />
-		<Study />
-		<Experience />
-		<Projects />
-		<CallAction />
-		<Footer />
-	</main>
+<Layout title="Luis Angel | Desarrollador de Software">
+  <Navbar />
+  <main class="flex w-full flex-col items-center">
+    <BentoHero />
+    <Projects />
+    <About />
+    <Skills />
+
+    <section class="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <Experience />
+        </div>
+        <div class="lg:col-span-5">
+          <Study />
+        </div>
+      </div>
+    </section>
+
+    <CallAction />
+  </main>
+  <Footer />
 </Layout>
